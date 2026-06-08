@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import * as Haptics from 'expo-haptics'
 import { getNextPhase, getPhaseDuration, calcTotalSeconds } from '../utils/timerUtils'
 import type { TimerPhase } from '../utils/timerUtils'
 import type { Exercise, Session } from '../types'
@@ -94,6 +95,17 @@ export function useTimer({ exercise, onDone }: UseTimerOptions) {
     setElapsedInPhase(0)
     setIsPlaying(false)
   }, [])
+
+  const prevPhaseRef = useRef<TimerPhase>('idle')
+  useEffect(() => {
+    if (phase === prevPhaseRef.current) return
+    prevPhaseRef.current = phase
+    if (phase === 'hold' || phase === 'rest') {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {})
+    } else if (phase === 'done') {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {})
+    }
+  }, [phase])
 
   return {
     timeLeft,

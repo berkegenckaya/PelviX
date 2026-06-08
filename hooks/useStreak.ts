@@ -14,9 +14,13 @@ const DEFAULT_STATS: UserStats = {
 export function useStreak() {
   const [stats, setStats] = useState<UserStats>(DEFAULT_STATS)
   const [isLoading, setIsLoading] = useState(true)
+  const [refreshKey, setRefreshKey] = useState(0)
+
+  const reload = useCallback(() => setRefreshKey(k => k + 1), [])
 
   useEffect(() => {
     let cancelled = false
+    setIsLoading(true)
     const load = async () => {
       const loaded = await storage.getStats()
       if (!cancelled) {
@@ -26,7 +30,7 @@ export function useStreak() {
     }
     load()
     return () => { cancelled = true }
-  }, [])
+  }, [refreshKey])
 
   const incrementStreak = useCallback(async () => {
     const today = todayISO()
@@ -41,6 +45,7 @@ export function useStreak() {
     totalSessions: stats.totalSessions,
     weeklyCompletions: stats.weeklyCompletions,
     incrementStreak,
+    reload,
     isLoading,
   }
 }

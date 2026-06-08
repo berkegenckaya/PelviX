@@ -15,6 +15,9 @@ function getLast7Days(): string[] {
 export function useSessionHistory() {
   const [sessions, setSessions] = useState<Session[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [refreshKey, setRefreshKey] = useState(0)
+
+  const reload = useCallback(() => setRefreshKey(k => k + 1), [])
 
   useEffect(() => {
     let cancelled = false
@@ -27,7 +30,7 @@ export function useSessionHistory() {
     }
     load()
     return () => { cancelled = true }
-  }, [])
+  }, [refreshKey])
 
   const saveSession = useCallback(async (session: Session) => {
     await storage.saveSession(session)
@@ -45,5 +48,5 @@ export function useSessionHistory() {
     )
   }, [sessions])
 
-  return { sessions, saveSession, getRecentSessions, getWeeklyCount, isLoading }
+  return { sessions, saveSession, getRecentSessions, getWeeklyCount, reload, isLoading }
 }

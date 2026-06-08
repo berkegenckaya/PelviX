@@ -7,6 +7,11 @@
     "scheme": "pelvix",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0A"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.pelvix.app"
@@ -27,7 +32,7 @@
     },
     "plugins": [
       "expo-router",
-      "expo-status-bar",
+      "expo-blur",
       [
         "expo-notifications",
         {
