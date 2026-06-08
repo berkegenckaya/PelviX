@@ -48,13 +48,8 @@ export function useTimer({ exercise, onDone }: UseTimerOptions) {
     if (!isPlaying || phase === 'idle' || phase === 'done') return
 
     intervalRef.current = setInterval(() => {
-      setElapsedInPhase(prev => {
-        const next = prev + 1
-        if (next >= phaseDuration) {
-          return prev
-        }
-        return next
-      })
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {})
+      setElapsedInPhase(prev => prev + 1)
     }, 1000)
 
     return () => {
